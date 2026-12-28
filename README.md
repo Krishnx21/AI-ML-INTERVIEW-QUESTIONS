@@ -21,14 +21,15 @@ A revision guide for a B.Tech CSE student in India targeting internships and 202
 
 ## Contents and block index
 
-| Part | Revision scope | Status |
-|---|---|---|
-| 1 | Six role cards, first FAQ for each, application workflow | Included below |
-| 2 | SDE, OS, DBMS, CN, OOP, SQL, aptitude, C++ DSA patterns and software design | Planned |
-| 3 | ML, statistics, A1 FastAPI and Pytest, A2 Credit Copilot, A5 NLP, A13 forecasting, A14 fine-tuning | Planned |
-| 4 | A3 prompting, A4 LLM APIs and LangChain, A6 RAG and Python patterns | Planned |
-| 5 | A7 LangGraph, A8 evaluation, A9 security, A10 production, AWS and AI design | Planned |
-| 6 | A11 TokenSaver, A12 RAG Doctor, A13–A14 project defence, A15 MCP, A16 coding agents, A17 portfolio, FDE cases, six project maps and final checklist | Planned |
+| Part | Revision scope | Main questions | Follow-ups |
+|---|---|---:|---:|
+| [1 · Role map](#role-map) | Six roles, interview preparation and applications | 6 | 12 |
+| [2 · CS fundamentals](README-CS.txt) | C++ DSA, OS, DBMS, networks, OOP, SQL and system design | 53 | 106 |
+| [3 · Machine learning](README-ML.txt) | Statistics, deep learning, FastAPI, Credit Copilot, NLP, forecasting and fine-tuning | 53 | 106 |
+| [4 · Generative AI](README-GenAI.txt) | LLMs, prompting, LangChain, RAG and evaluation | 50 | 100 |
+| [5 · Agentic AI](README-AgenticAI.txt) | LangGraph, evaluation, security, MLOps, LLMOps, AWS and AI system design | 50 | 100 |
+| [6 · Projects and FDE](README-Projects-FDE.txt) | Six project interviews, MCP, agentic coding, resumes and mock interviews | 85 | 170 |
+| **Total** | **891 questions and follow-ups** | **297** | **594** |
 
 ## Role map
 
