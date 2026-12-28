@@ -1,5 +1,5 @@
 <a id="top"></a>
-
+RUN BY python -m http.server 5500
 # AI Engineer Interview & Project Playbook
 
 A revision guide for a B.Tech CSE student in India targeting internships and 2027–28 campus hiring. Use Python for AI work and C++ for DSA. Pick the role in tomorrow’s interview, practise the FAQ aloud, then defend one choice, one failure and one result with evidence from your own work.
