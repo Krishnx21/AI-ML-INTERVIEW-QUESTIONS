@@ -1,15 +1,16 @@
 AI ENGINEER INTERVIEW & PROJECT PLAYBOOK  /  PART 6 OF 6
-FDE, six project defences, A11-A17, resume selection and mock interviews
+FDE, seven project defences, A11-A17, resume selection and mock interviews
 ========================================================================
 
 FAST INDEX  /  Ctrl+F for a question ID, project name or heading
 F-01 to F-10    Forward Deployed Engineer discovery and customer delivery
 C-01 to C-10    CertiVault                 deployed project
-K-01 to K-10    Credit Copilot             A1-A10 flagship
-T-01 to T-10    TokenSaver                 A11 cost and memory
-R-01 to R-10    RAG Doctor                 A12 diagnosis
+K-01 to K-15    Credit Copilot             A1-A10 flagship
+T-01 to T-15    TokenSaver                 A11 cost and memory
+R-01 to R-15    RAG Doctor                 A12 diagnosis
 A-01 to A-10    SaansSaathi                A13 forecasting
-S-01 to S-10    SatarkSMS                  A14 fine-tuning
+S-01 to S-15    SatarkSMS                  A14 fine-tuning
+SA-01 to SA-05  Sarthak AI                 planned project
 M-01 to M-05    MCP                        A15 protocol and server design
 B-01 to B-05    Agentic coding              A16 Claude Code and code review
 P-01 to P-05    Portfolio                  A17 interviews and ownership
@@ -28,10 +29,11 @@ FDE INTERVIEW TOMORROW  /  45 minutes
 
 Use CertiVault as the first project today. You described it as deployed.
 Its exact internal flow, incidents and metrics were not independently
-verified. Correct each sketch using your code. Credit Copilot, TokenSaver,
-RAG Doctor, SaansSaathi and SatarkSMS are designs until you implement them.
-Use "I would" for a design, "I tested" for a lab and "I shipped" for a real
-release. All story drills and numerical examples are hypothetical.
+verified. Start with the updated defence blocks for Credit Copilot,
+TokenSaver, RAG Doctor and SatarkSMS. They cite evidence from project files.
+Sarthak AI and SaansSaathi have design drills. Use "I would" for a plan,
+"I tested" for a lab you ran and "I shipped" for a release you delivered.
+Older hypothetical drills are labelled. Verify project evidence yourself.
 
 Study priority is editorial. [Likely] means an original practice question.
 [Reported: URL] identifies a paraphrased public interview prompt. Only the
@@ -470,6 +472,87 @@ My actual evidence: ____  Trade-off: ____  Remaining risk: ____
 CREDIT COPILOT  /  ML AND REVIEW
 ========================================================================
 
+--- Updated project defence · Start here ---
+
+Evidence to open in the Credit Copilot repo: docs/claims_ledger.md, reports/final_test.json, reports/model_comparison.md and tests/test_app.py.
+
+K-11  Q: How did the original credit model perform?
+[Likely]
+Why they ask: They want you to defend a model or workflow decision with local evidence.
+Answer outline:
+  - The original test had 5,596 rows.
+  - Recorded average precision was 0.5612 and ROC-AUC was 0.7849.
+  - Brier score was 0.1333 for probability quality.
+  - I would cite the original held-out result and disclose the historical Taiwanese population.
+Cross-questions:
+  > [Likely] Does ROC-AUC tell you the operating threshold? It measures ranking across thresholds. Pick a cutoff on validation using operational constraints.
+  > [Likely] Does Brier score prove calibration everywhere? It averages squared probability error. Inspect reliability by score band and report support.
+Linked project/block: Credit Copilot, ML and human review
+My project: ____
+
+K-12  Q: Why group identical predictor rows?
+[Likely]
+Why they ask: They want you to defend a model or workflow decision with local evidence.
+Answer outline:
+  - Dropping the customer ID can leave identical model inputs.
+  - Group by the features actually used, including changes to the feature set.
+  - Assign complete groups to train, validation or test, checking class balance.
+  - Keep monitoring reference overlaps out of model evaluation.
+Cross-questions:
+  > [Likely] Can matching predictors have conflicting targets? Yes. Investigate and keep them together. The observed features may omit the distinguishing factor.
+  > [Likely] Where are encoders and calibrators fit? Fit preprocessing on training folds. Fit calibration on separate eligible predictions and keep the final test sealed.
+Linked project/block: Credit Copilot, ML and human review
+My project: ____
+
+K-13  Q: Would you ship the tuned model?
+[Likely]
+Why they ask: They want you to defend a model or workflow decision with local evidence.
+Answer outline:
+  - The local audit does not establish a stronger tuned model.
+  - Paired intervals crossed zero in the reported comparison.
+  - Use the same frozen data and inspect discrimination, calibration and review workload.
+  - Keep model selection off the sealed test.
+Cross-questions:
+  > [Likely] What did the 26.4% reduction actually measure? A simulated penalty reduction under a 5:1 assumption versus a 0.50 cutoff.
+  > [Likely] How would you test a different cost ratio? Sweep cutoffs on validation and show precision, recall, review load and sensitivity to the ratio.
+Linked project/block: Credit Copilot, ML and human review
+My project: ____
+
+K-14  Q: How do you keep SHAP, policy and approval separate?
+[Likely]
+Why they ask: They want you to defend a model or workflow decision with local evidence.
+Answer outline:
+  - The credit model computes a risk estimate.
+  - SHAP contributions describe that prediction under the chosen model and background.
+  - Versioned policy clauses support policy statements. A missing clause triggers an explicit evidence gap.
+  - The authorized reviewer owns approval. The memo cannot alter the score or choose the decision.
+Cross-questions:
+  > [Likely] Can a SHAP reason establish causation? A contribution explains the fitted model output. A causal claim needs separate evidence.
+  > [Likely] What if the generated memo invents a figure? Validate against supplied values and evidence, use a grounded fallback and record the rejection.
+Linked project/block: Credit Copilot, ML and human review
+My project: ____
+
+K-15  Q: Would you pick hybrid retrieval from the dev results?
+[Likely]
+Why they ask: They want you to defend a model or workflow decision with local evidence.
+Answer outline:
+  - Compare hit rate and abstention on paired fictional policy cases.
+  - The ledger reports lexical Hit@5 of 84% with 80% abstention recall.
+  - The experimental hybrid reported 89.6% Hit@5 with 52% abstention recall.
+  - Review which unsupported questions gained passages and verify a fresh labelled set before switching.
+Cross-questions:
+  > [Likely] Does Hit@5 mean all required clauses landed? A hit definition can credit one matching clause. Report complete evidence recall for multi-clause cases.
+  > [Likely] Can these 150 questions serve as a final holdout? The project treats all 150 as development. Reserve independent human-authored cases for a final run.
+Linked project/block: Credit Copilot, ML and human review
+My project: ____
+
+STORY DRILL  /  Credit Copilot  /  recorded project evidence
+Tuning candidate had no established gain
+Pull paired results from the calibration audit and compare the interval with zero. Trace any threshold changes to validation only. Explain the keep-or-switch criterion and the evidence you would collect next. Do not claim a new test run.
+Personal contribution I verified: ____
+
+
+
 --- FAQ ---
 
 K-01  Q: Why use the UCI default dataset and what can it not establish?
@@ -679,6 +762,87 @@ My actual evidence: ____  Trade-off: ____  Remaining risk: ____
 TOKENSAVER  /  COST, ROUTING AND MEMORY
 ========================================================================
 
+--- Updated project defence · Start here ---
+
+Evidence to open in the TokenSaver repo: README.md, docs/TOKENSAVER_END_TO_END_FLOW.md, EVALUATION_GUIDE.md and the Cache Safety Lab.
+
+T-11  Q: What can the hosted TokenSaver demo prove?
+[Likely]
+Why they ask: They want you to defend an optimisation with a matched check and an explicit trade-off.
+Answer outline:
+  - The hosted extractor can demonstrate cache lookup and trace behaviour on fictional inputs.
+  - Repeat an identical allowed request and inspect miss then hit.
+  - Check provider attempts and billable usage separately.
+  - Test a real local model with matched settings before making production savings claims.
+Cross-questions:
+  > [Likely] Does a hit always cost zero? A hit can still incur embeddings, lookup or other work. Count all actual charges and latency.
+  > [Likely] Does a faster single hit prove lower P95? Replay matched loads with enough samples and report cold and warm P95 separately.
+Linked project/block: TokenSaver, LLMOps and safe reuse
+My project: ____
+
+T-12  Q: What needs to be in a cache key beyond the question?
+[Likely]
+Why they ask: They want you to defend an optimisation with a matched check and an explicit trade-off.
+Answer outline:
+  - Include user or tenant scope for scoped requests.
+  - Include the effective model, prompt and output-schema versions.
+  - Fingerprint authorized source versions and relevant context.
+  - Bypass personalized credit memos and invalidate affected entries when state changes.
+Cross-questions:
+  > [Likely] Why is TTL insufficient? A policy may change before expiry. Use effective source version or explicit invalidation.
+  > [Likely] What happens after an access revoke? Check access before lookup and prevent reuse across the old and new authorization contexts.
+Linked project/block: TokenSaver, LLMOps and safe reuse
+My project: ____
+
+T-13  Q: How do you detect a false semantic hit?
+[Likely]
+Why they ask: They want you to defend an optimisation with a matched check and an explicit trade-off.
+Answer outline:
+  - Compare the actual served entry with the current authorized request.
+  - Test hard negatives where date, amount, unit, negation or scope changes.
+  - Log whether reuse was eligible and whether the served entry was valid.
+  - Tune on development and measure false reuse among audited served hits.
+Cross-questions:
+  > [Likely] What if the answer text happened to match? An unauthorized or stale reuse is a false hit even if the resulting text happens to be identical.
+  > [Likely] What if no threshold is good enough? Keep semantic reuse disabled for that scope and use exact caching or fresh generation.
+Linked project/block: TokenSaver, LLMOps and safe reuse
+My project: ____
+
+T-14  Q: How can a cheaper route increase cost per successful task?
+[Likely]
+Why they ask: They want you to defend an optimisation with a matched check and an explicit trade-off.
+Answer outline:
+  - The first model can fail the output contract.
+  - Retries and fallback calls add expense and delay.
+  - Sum all measured charges, including failed attempts.
+  - Divide by successful tasks and report quality, coverage and latency together.
+Cross-questions:
+  > [Likely] What if usage or prices are missing? Report incomplete known cost and leave the full ratio unavailable.
+  > [Likely] Would mock prices justify a savings percentage? Use mock prices to verify the calculator. A real claim needs matched traces and observed billing inputs.
+Linked project/block: TokenSaver, LLMOps and safe reuse
+My project: ____
+
+T-15  Q: How would you test a memory correction end to end?
+[Likely]
+Why they ask: They want you to defend an optimisation with a matched check and an explicit trade-off.
+Answer outline:
+  - Create a synthetic user and save an allowed preference.
+  - Correct it, then start a fresh request that would reveal stale recall.
+  - Inspect retrieved state and the answer. Repeat after deletion and for another user.
+  - Confirm memory updates invalidate any affected cached responses.
+Cross-questions:
+  > [Likely] What if the response says deletion succeeded? Inspect storage and retrieval after the next turn. An acknowledgement alone is weak evidence.
+  > [Likely] Where should Credit Copilot use durable memory? Keep application data out of durable preferences and use explicitly authorized host state.
+Linked project/block: TokenSaver, LLMOps and safe reuse
+My project: ____
+
+STORY DRILL  /  TokenSaver  /  recorded project evidence
+Stale-policy cache safety lab
+Compare the query-only simulation with the version-aware run. Inspect which version was served, explain the invalidation rule, and replay a same-version repeat and a version bump as regression cases.
+Personal contribution I verified: ____
+
+
+
 --- FAQ ---
 
 T-01  Q: What is TokenSaver actually optimising?
@@ -883,6 +1047,87 @@ My actual evidence: ____  Trade-off: ____  Remaining risk: ____
 ========================================================================
 RAG DOCTOR  /  FAILURE DIAGNOSIS
 ========================================================================
+
+--- Updated project defence · Start here ---
+
+Evidence to open in the RAG Doctor repo: CROSS_VALIDATION.md, web/impact.json, impact.py and tests/test_impact.py.
+
+R-11  Q: How do you locate the first observable failure?
+[Likely]
+Why they ask: They want you to defend a diagnosis with observed stages and a reproducible test.
+Answer outline:
+  - Read the source and version, candidate list, final ranking, context and generated citations in order.
+  - An expected candidate missing before ranking points to an earlier stage than a re-ranked candidate dropped at top-k.
+  - A passage in ranking but absent from context points to assembly or budget.
+  - Return unresolved if the trace cannot support a diagnosis.
+Cross-questions:
+  > [Likely] What if retrieval was skipped on a cache hit? Use cache and source-version evidence. A skipped stage differs from an observed empty result.
+  > [Likely] Can one trace prove the root cause? It can narrow the cause. Change one variable in a paired replay to test the hypothesis.
+Linked project/block: RAG Doctor, RAG reliability
+My project: ____
+
+R-12  Q: Why did relaxing the retrieval rule leave the net score unchanged?
+[Likely]
+Why they ask: They want you to defend a diagnosis with observed stages and a reproducible test.
+Answer outline:
+  - The paired Fix Impact Lab reports 114 development questions.
+  - All-required-clause hits changed from 67 to 73 on answerable cases.
+  - Correct empty results changed from 16 to 10 on questions expected to abstain.
+  - Both summed scores were 83 of 114, so inspect individual recoveries and regressions.
+Cross-questions:
+  > [Likely] Can totals prove which questions changed? Compare each case ID before and after. Totals only give the net effect.
+  > [Likely] Would you ship based on these totals? Review false retrievals, citation quality and target costs, then confirm on independent cases.
+Linked project/block: RAG Doctor, RAG reliability
+My project: ____
+
+R-13  Q: Why distinguish replay from a fresh retrieval probe?
+[Likely]
+Why they ask: They want you to defend a diagnosis with observed stages and a reproducible test.
+Answer outline:
+  - Replay keeps the original ranks and varies a downstream parameter such as top-k or context budget.
+  - A probe reruns host search with a changed retrieval setting.
+  - Require the baseline observation to reproduce before assigning an effect to the change.
+  - Take a fresh trace if the snapshot or baseline diverges.
+Cross-questions:
+  > [Likely] Can replay test a synonym dictionary change? Use a fresh retrieval probe for a change that affects candidate generation.
+  > [Likely] What does packaged and sibling ranking parity prove? The paired configuration returned matching ordered IDs in that check. Relevance is measured separately.
+Linked project/block: RAG Doctor, RAG reliability
+My project: ____
+
+R-14  Q: How do you prevent label leakage in diagnosis?
+[Likely]
+Why they ask: They want you to defend a diagnosis with observed stages and a reproducible test.
+Answer outline:
+  - The diagnostic engine sees sanitized observations.
+  - Store expected clauses and injection labels on the evaluator side.
+  - Avoid file names and IDs that reveal injected failures.
+  - Test that changing a hidden label leaves the production-style diagnosis unchanged.
+Cross-questions:
+  > [Likely] Can references ever aid diagnosis? Use a separate disclosed reference-assisted mode with reviewed evidence.
+  > [Likely] How should an invalid injection be counted? Report it separately and state the denominator for valid paired trials.
+Linked project/block: RAG Doctor, RAG reliability
+My project: ____
+
+R-15  Q: What do 18 tentative findings from 114 unresolved cases mean?
+[Likely]
+Why they ask: They want you to defend a diagnosis with observed stages and a reproducible test.
+Answer outline:
+  - The assisted report describes tentative coverage over that previously unresolved subset.
+  - It leaves 96 cases unresolved.
+  - Hypotheses still need evidence and manual review.
+  - Report coverage, correctness where verified and the unresolved rate separately.
+Cross-questions:
+  > [Likely] Is 18/114 accuracy? It is the share receiving a tentative finding. Accuracy requires reviewed labels and matching predictions.
+  > [Likely] Why report healthy false alarms? A detector that flags correct answers or correct abstentions wastes debugging time and ruins trust.
+Linked project/block: RAG Doctor, RAG reliability
+My project: ____
+
+STORY DRILL  /  RAG Doctor  /  recorded project evidence
+Relaxed retrieval recovered evidence and introduced regressions
+Use the paired 114-case report. Inspect one recovery and RAG-091 as an expected-empty regression. Show both outcomes and describe a re-test that preserves complete evidence and correct abstention.
+Personal contribution I verified: ____
+
+
 
 --- FAQ ---
 
@@ -1295,6 +1540,87 @@ My actual evidence: ____  Trade-off: ____  Remaining risk: ____
 SATARKSMS  /  HINGLISH SCAM CLASSIFICATION
 ========================================================================
 
+--- Updated project defence · Start here ---
+
+Evidence to open in the SatarkSMS repo: README.md, reports/verification.md, docs/data-card.md and artifacts/evaluation.json.
+
+S-11  Q: What does SatarkSMS actually classify?
+[Likely]
+Why they ask: They want you to defend a model claim at the right evaluation scope.
+Answer outline:
+  - The trained English model scores spam using the public UCI ham/spam labels.
+  - The multilingual caution layer surfaces suspect cues and uncertainty.
+  - The app lets users in India paste and check a message. Links stay inert.
+  - Validated Hindi and Hinglish fraud accuracy remains unmeasured.
+Cross-questions:
+  > [Likely] Can a bank impersonation score establish sender identity? It indicates message patterns. Sender verification needs an independent channel.
+  > [Likely] Why separate spam and fraud? Promotion and fraud are different outcomes with different evidence and error costs.
+Linked project/block: SatarkSMS, Applied NLP and reliable evaluation
+My project: ____
+
+S-12  Q: How did the recall floor affect threshold choice?
+[Likely]
+Why they ask: They want you to defend a model claim at the right evaluation scope.
+Answer outline:
+  - Set a provisional minimum recall on development.
+  - Among feasible thresholds reduce false alerts on genuine OTP and bank slices.
+  - Freeze the threshold before the grouped test.
+  - The synthetic selected model recorded 75.2% test recall below the provisional 80% dev floor. Report the miss.
+Cross-questions:
+  > [Likely] Should you retune on that grouped test? Use the result for diagnosis and reserve a fresh test if it informs changes.
+  > [Likely] What if no threshold meets the floor? Document that outcome and keep uncertainty or review available while improving the data or model.
+Linked project/block: SatarkSMS, Applied NLP and reliable evaluation
+My project: ____
+
+S-13  Q: How do you report false alarms without hiding the sample size?
+[Likely]
+Why they ask: They want you to defend a model claim at the right evaluation scope.
+Answer outline:
+  - Report false positives divided by genuine negatives and show the count.
+  - The UCI model reported 3.08 false positives per 1,000 ham messages.
+  - The synthetic sensitive slices showed 12 of 38 bank alerts and 0 of 38 OTPs flagged.
+  - Each sensitive slice represents one family, so use the numbers as limited diagnostics.
+Cross-questions:
+  > [Likely] Does zero of 38 prove zero risk? It means no false alarms were seen in that small slice. Test more independent families.
+  > [Likely] Can you compare these rates directly? Only on a shared task and matched population would the rate comparison support a model choice.
+Linked project/block: SatarkSMS, Applied NLP and reliable evaluation
+My project: ____
+
+S-14  Q: Why split by message family before training?
+[Likely]
+Why they ask: They want you to defend a model claim at the right evaluation scope.
+Answer outline:
+  - OTP and bank templates share phrases even when numbers change.
+  - Group near duplicates, rewritten templates and translations before splitting.
+  - Fit the vectorizer and classifier on training only.
+  - Save IDs, grouping rules and class support with the split.
+Cross-questions:
+  > [Likely] What does a random split risk? The model can recognize template fragments seen during training and inflate test results.
+  > [Likely] What is a useful failure audit? Inspect which template families drive false positives and replay a real or consented independent sample when available.
+Linked project/block: SatarkSMS, Applied NLP and reliable evaluation
+My project: ____
+
+S-15  Q: How would you justify LoRA over TF-IDF?
+[Likely]
+Why they ask: They want you to defend a model claim at the right evaluation scope.
+Answer outline:
+  - Use the same task, reviewed labels and evaluation groups.
+  - Measure quality, inference latency and cost against the simpler trained baseline.
+  - Verify adapter reload and the saved classifier head before comparison.
+  - Treat the optional LoRA path as an experiment until the comparison is run and recorded.
+Cross-questions:
+  > [Likely] Why use character n-grams in the baseline? They pick up spelling variants and substrings. Audit whether exact template fragments dominate.
+  > [Likely] What if real Indic labels are missing? Keep the rule layer explicit and use synthetic cases as challenge tests while collecting reviewed data.
+Linked project/block: SatarkSMS, Applied NLP and reliable evaluation
+My project: ____
+
+STORY DRILL  /  SatarkSMS  /  recorded project evidence
+Synthetic recall missed the floor
+Trace the threshold selection on development and read the grouped test result. Inspect a genuine bank alert that fired and identify the feature or cue. Propose one training-side change and name the fresh split needed to verify it.
+Personal contribution I verified: ____
+
+
+
 --- FAQ ---
 
 S-01  Q: How do you define a scam SMS and label ambiguous cases?
@@ -1502,6 +1828,90 @@ Verify     Show per-language support, false positives, clean recall and conditio
 Bring      Label guide, grouped split manifest, adapter reload check and a redacted
            error table.
 My actual evidence: ____  Trade-off: ____  Remaining risk: ____
+
+========================================================================
+SARTHAK AI  /  PROJECT DESIGN AND FIRST VALIDATION
+========================================================================
+
+--- Updated project defence · Start here ---
+
+Status: planned. User, scope, stack, dataset and results will be filled in when the project exists. These answers are design rehearsal.
+
+SA-01  Q: Who is Sarthak AI for and what will it accomplish?
+[Likely]
+Why they ask: They want you to defend a design decision you can verify after implementation.
+Answer outline:
+  - Define one target user and one recurring task.
+  - Write a concrete before-and-after workflow.
+  - Make the expected output, constraints and scope testable.
+  - Fill these details once the project goal is set.
+Cross-questions:
+  > [Likely] What would make a task worth automating? A measurable improvement in time, effort or error rate on a task users actually perform.
+  > [Likely] How would you demonstrate value in 60 seconds? Show one representative input, the resulting output and how the user checks it.
+Linked project/block: Sarthak AI, Planned design
+My project: ____
+
+SA-02  Q: How will you choose an architecture?
+[Likely]
+Why they ask: They want you to defend a design decision you can verify after implementation.
+Answer outline:
+  - Start with the simplest baseline that can handle the intended task.
+  - Write the input and output contract before choosing frameworks.
+  - Add retrieval, model calls or agent state only after the requirement is clear.
+  - Record trade-offs and an experiment that could change the decision.
+Cross-questions:
+  > [Likely] When would retrieval help? When the answer needs evidence from a known, changing or private source the app can lawfully access.
+  > [Likely] When would you use a workflow graph? When conditional transitions, resumability or approval are part of the task.
+Linked project/block: Sarthak AI, Planned design
+My project: ____
+
+SA-03  Q: How will you know it works?
+[Likely]
+Why they ask: They want you to defend a design decision you can verify after implementation.
+Answer outline:
+  - Define success and failure examples with an objective rubric.
+  - Record baseline results, sample size and input versions.
+  - Separate development tuning from final verification.
+  - Report both successes and failures with their scope.
+Cross-questions:
+  > [Likely] What would you do if you have no labelled data? Start with independently reviewed examples and record uncertainty.
+  > [Likely] What should be on the first dashboard? Show task success, run count, latency and representative failures when those measurements exist.
+Linked project/block: Sarthak AI, Planned design
+My project: ____
+
+SA-04  Q: How will you handle a failed request?
+[Likely]
+Why they ask: They want you to defend a design decision you can verify after implementation.
+Answer outline:
+  - Validate the request before expensive work.
+  - Use bounded retries for transient failures and preserve trace IDs.
+  - Choose the recovery or user message that fits the actual failure.
+  - Add a regression check that reproduces a failure you observe.
+Cross-questions:
+  > [Likely] How do you avoid repeating a side effect on retry? Use an idempotent operation or an idempotency key and verify its storage semantics.
+  > [Likely] What would you put in the trace? Stage, outcome, timings and safe identifiers. Exclude unnecessary private payloads.
+Linked project/block: Sarthak AI, Planned design
+My project: ____
+
+SA-05  Q: How will you explain your personal contribution?
+[Likely]
+Why they ask: They want you to defend a design decision you can verify after implementation.
+Answer outline:
+  - Keep a log of decisions, AI-assisted work and what you verified.
+  - Be ready to modify one core path independently.
+  - Document a real failure, reproduction and fix.
+  - Use claims that match the evidence available when you interview.
+Cross-questions:
+  > [Likely] Can you claim a stack today? The project is planned. Fill in the stack when you make and test the implementation choice.
+  > [Likely] What goes into a resume bullet later? Describe a shipped capability and a measured result with its scope, if you have one.
+Linked project/block: Sarthak AI, Planned design
+My project: ____
+
+STORY DRILL  /  Sarthak AI  /  planned
+First reproducible failure
+Planned worksheet. Fill in the actual user, input, symptom, evidence, cause, fix, regression and measured result after implementation.
+Personal contribution I verified: ____
+
 
 ========================================================================
 MCP  /  MODEL CONTEXT PROTOCOL

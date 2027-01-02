@@ -28,8 +28,8 @@ A revision guide for a B.Tech CSE student in India targeting internships and 202
 | [3 · Machine learning](README-ML.txt) | Statistics, deep learning, FastAPI, Credit Copilot, NLP, forecasting and fine-tuning | 53 | 106 |
 | [4 · Generative AI](README-GenAI.txt) | LLMs, prompting, LangChain, RAG and evaluation | 50 | 100 |
 | [5 · Agentic AI](README-AgenticAI.txt) | LangGraph, evaluation, security, MLOps, LLMOps, AWS and AI system design | 50 | 100 |
-| [6 · Projects and FDE](README-Projects-FDE.txt) | Six project interviews, MCP, agentic coding, resumes and mock interviews | 85 | 170 |
-| **Total** | **891 questions and follow-ups** | **297** | **594** |
+| [6 · Projects and FDE](README-Projects-FDE.txt) | Seven project interviews, MCP, agentic coding, resumes and mock interviews | 110 | 220 |
+| **Total** | **966 questions and follow-ups** | **322** | **644** |
 
 ## Role map
 

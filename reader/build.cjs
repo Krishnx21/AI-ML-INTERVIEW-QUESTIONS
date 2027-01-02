@@ -9,7 +9,7 @@ const labels=[
 ['ML FAQs & evaluation','Statistics & validation','FastAPI & Pytest','Credit Copilot & ML','Deep learning','NLP & embeddings','Air-quality forecasting','Fine-tuning','Story lab','Python lab','Research notes'],
 ['GenAI FAQ','LLM fundamentals','LLM APIs & LangChain','RAG & search','Evaluation','Project defence','Python lab','Research notes'],
 ['Agentic AI & LangGraph','Evaluation','Security & privacy','Production & MLOps','AWS','AI system design','Story lab','LangGraph lab','Research notes'],
-['FDE','CertiVault','Credit Copilot','TokenSaver','RAG Doctor','SaansSaathi','SatarkSMS','MCP','Agentic coding','Portfolio','Role picker','Mock room','2027 watch','Sources']]
+['FDE','CertiVault','Credit Copilot','TokenSaver','RAG Doctor','SaansSaathi','SatarkSMS','Sarthak AI','MCP','Agentic coding','Portfolio','Role picker','Mock room','2027 watch','Sources']]
 const visuals=require('./visuals.js')
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 let part,fig
@@ -20,6 +20,8 @@ function diagram(raw){
  return `<figure><figcaption>Diagram<button class="expand">Enlarge ↗</button></figcaption>${body}${caption?'<p class="caption">'+esc(caption)+'</p>':''}<details><summary>Original diagram</summary><pre>${esc(raw.trimEnd())}</pre></details></figure>`
 }
 const single=s=>esc(s.trim().replace(/\n +/g,' '))
+// Keep existing Part 6 deep links stable around the new Sarthak AI topic.
+const topicId=j=>part===5&&j>=15?(j===15?'sarthak-ai':'s'+(j-2)):'s'+j
 function prose(raw){
  return raw.trim().split(/\n{2,}/).filter(Boolean).map(p=>{
  if(/^SOURCES  \/  researched/.test(p))return '<div id="sources">'+prose(p.replace(/^SOURCES  \/  /,'Sources · '))+'</div>'
@@ -74,7 +76,7 @@ function sections(s){
  const [list,...rest]=content.trim().split(/\n{2,}/)
  const index=list.replace(/\n +/g,' ').split('\n').map((line,i)=>{
    const [key,...info]=line.split(/ {2,}/)
-   const id=part===1&&i===9?'sources':part===4&&i===7?'portfolio':'s'+(2*(part===4&&i>7?i-1:i)+1)
+   const id=part===1&&i===9?'sources':part===4&&i===7?'portfolio':topicId(2*(part===4&&i>7?i-1:i)+1)
    return `<a class="topic" href="#${part+1}/${id}"><b>${esc(key)}</b><span>${esc(info.join(' · '))}</span><strong>→</strong></a>`
  }).join('')
  const desc=lead.split('\n')[1]
@@ -83,7 +85,7 @@ function sections(s){
  if(chunks.length!==labels[part].length*2+1)throw Error(part+' sections')
  for(let j=1;j<chunks.length;j+=2){
  const title=labels[part][(j-1)/2]
- result.push({title,id:'s'+j,html:'<div class="caption">'+esc(chunks[j])+'</div>'+textContent(chunks[j+1])})
+ result.push({title,id:topicId(j),html:'<div class="caption">'+esc(chunks[j])+'</div>'+textContent(chunks[j+1])})
  }
  const ids=new Set([...s.matchAll(/^(\S+)  Q:/gm)].map(m=>m[1]))
  for(const item of result)item.html=item.html.replace(/<div class="prose">.*?<\/div>/gs,t=>t.replace(/\b[A-Z]+\d?-?\d\d\b/g,k=>ids.has(k)?'<a href="#'+(part+1)+'/'+k+'">'+k+'</a>':k))
