@@ -1,8 +1,11 @@
 <a id="top"></a>
-RUN BY python -m http.server 5500
 # AI Engineer Interview & Project Playbook
 
-A revision guide for a B.Tech CSE student in India targeting internships and 2027–28 campus hiring. Use Python for AI work and C++ for DSA. Pick the role in tomorrow’s interview, practise the FAQ aloud, then defend one choice, one failure and one result with evidence from your own work.
+Interview prep for AI engineering internships and campus hiring. The playbook covers **machine learning, generative AI, RAG, agentic AI, MLOps, LLMOps and CS fundamentals**. It includes 322 practice questions, 644 follow-ups, diagrams and project cross-questions on design choices, debugging and evaluation.
+
+**[Open the live PrepShelf UI](https://krishnx21.github.io/AI-ML-INTERVIEW-QUESTIONS/)** · [Go to Projects & FDE](https://krishnx21.github.io/AI-ML-INTERVIEW-QUESTIONS/#6)
+
+To run locally, open `index.html` or run `python -m http.server 5500 --bind 127.0.0.1` from the repo root and visit [localhost:5500](http://127.0.0.1:5500/).
 
 **Part 1 of 6 · Role map and application plan · Research checked 28 December 2026**
 
@@ -15,7 +18,7 @@ A revision guide for a B.Tech CSE student in India targeting internships and 202
 3. **Next 15 minutes** — Rehearse the two follow-ups. Explain the simplest alternative, the condition under which it wins and the evidence that would change your choice.
 4. **Last 5 minutes** — Tell a true story in this order. Symptom → impact → competing explanations → isolating test → change → result → prevention. If it was a lab exercise, say so.
 
-**Evidence boundary.** CertiVault is the deployed project you reported. Your Python is intermediate and you completed CampusX ML and DL. Credit Copilot, TokenSaver, RAG Doctor, SaansSaathi and SatarkSMS are planned until you build them. Use “I would” for designs, “I tested” for experiments and “I deployed” only for running releases. All incident drills below are hypothetical. A blank means the claim needs your evidence.
+**Project cross-questions.** The updated [Projects & FDE guide](README-Projects-FDE.txt) uses recorded project evidence for Credit Copilot, TokenSaver, RAG Doctor and SatarkSMS. Sarthak AI is a planned project with design questions. The guide also includes CertiVault and SaansSaathi practice. Before an interview, reproduce the result you plan to discuss and be specific about your contribution.
 
 **Reading the labels.** [Likely] means an original practice prompt inferred from the role. [Reported: URL] is reserved for a paraphrased question traceable to a public interview account. Follow-ups carry their own labels. “Most important” and “Important” are study priorities. The 2027 prompts are forecasts for the next 12 months, not confirmed interview questions. Round sequences are rehearsal plans, not company policies. For LangChain, LangGraph, Langfuse and Evidently, **verify in current docs** against the version you installed.
 
